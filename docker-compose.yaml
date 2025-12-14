@@ -1,0 +1,30 @@
+services:
+  apigateway:
+    build:
+      context: .
+      dockerfile: ApiGateway/Dockerfile
+    ports:
+      - "4300:4300"
+    depends_on:
+      - fileanalysisservice
+      - filestoringservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+  fileanalysisservice:
+    build:
+      context: .
+      dockerfile: FileAnalysisService/Dockerfile
+    ports:
+      - "4302:4302"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+  filestoringservice:
+    build:
+      context: .
+      dockerfile: FileStoringService/Dockerfile
+    ports:
+      - "4301:4301"
+    depends_on:
+      - fileanalysisservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
